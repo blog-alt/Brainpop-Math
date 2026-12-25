@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#21184f"><title>BrainPop Math</title>
+<style>
+:root{--ink:#211b50;--purple:#6d4df2;--pink:#ff5c9a;--cyan:#38c7e8;--yellow:#ffd05a;--mint:#37c99b;--paper:#f4f2ff;--card:#fff;--muted:#77738f;--shadow:0 14px 35px #21184f20}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#21184f,#5941ad 58%,#8656d6);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.app{width:min(100%,620px);min-height:100vh;margin:auto;padding:20px 16px 34px}
+.top{display:flex;align-items:center;gap:12px;color:white;margin:4px 2px 20px}.brand{font-size:13px;letter-spacing:3px;font-weight:1000}.brand b{display:block;color:var(--yellow);font-size:29px;letter-spacing:0;line-height:1.1}.spacer{flex:1}.coin{background:#ffffff20;border:1px solid #ffffff35;padding:9px 13px;border-radius:16px;font-weight:900}
+.screen{display:none;animation:rise .24s ease}.screen.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.hero,.panel{background:var(--card);border-radius:28px;padding:22px;box-shadow:var(--shadow)}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--purple);font-weight:1000}.hero h1{font-size:clamp(26px,7vw,36px);line-height:1.1;margin:8px 0;color:var(--ink)}.muted{color:var(--muted)}.progress{height:9px;border-radius:99px;background:#e9e5fb;overflow:hidden;margin:15px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--mint));border-radius:99px;transition:width .3s}
+.primary,.secondary,.pinkbtn{width:100%;padding:15px 18px;border-radius:17px;font-weight:1000;letter-spacing:.3px}.primary{color:white;background:linear-gradient(100deg,#7252f4,#9b57e8);box-shadow:0 7px 0 #5035b7}.primary:active,.secondary:active,.pinkbtn:active,.key:active{transform:translateY(2px);filter:brightness(.96)}.secondary{background:#eeeaff;color:var(--purple)}.pinkbtn{background:#ffe6f0;color:#c42b70}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}.mode{background:#fff;border-radius:20px;padding:16px;text-align:left;box-shadow:var(--shadow);min-height:105px}.mode strong{display:block;font-size:16px;margin:8px 0 3px}.mode small{color:var(--muted)}.mode .emoji{font-size:25px}
+.sectionhead{display:flex;align-items:center;color:#fff;margin:0 2px 14px}.sectionhead h2{font-size:22px;margin:0;flex:1}.back{background:#ffffff22;color:white;border:1px solid #ffffff30;border-radius:13px;padding:10px 14px;font-weight:900;margin-right:10px}
+.mapgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.node{aspect-ratio:1;border-radius:22px;background:#77718f;color:white;font-weight:1000;font-size:17px;box-shadow:0 5px 0 #48415f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}.node.open{background:var(--yellow);color:var(--ink);box-shadow:0 5px 0 #c18e25}.node.done{background:var(--mint);color:#123f39;box-shadow:0 5px 0 #219a75}.node.current{outline:4px solid #fff;transform:scale(1.05)}.node small{font-size:9px;letter-spacing:.4px}.milestone{grid-column:1/-1;text-align:center;color:#fff;font-weight:1000;letter-spacing:1.5px;padding:7px}
+.puzzle-head{display:flex;align-items:center;color:white;gap:10px;margin-bottom:12px}.puzzle-head h2{font-size:20px;flex:1;margin:0}.hintcoin{background:#ffffff20;color:white;border:1px solid #ffffff40;border-radius:13px;padding:9px 12px;font-weight:900}
+.pbar{height:8px;background:#ffffff35;border-radius:20px;margin:0 0 16px;overflow:hidden}.pbar i{height:100%;display:block;background:var(--mint)}
+.puzzlecard{background:#fff;border-radius:28px;padding:22px;box-shadow:var(--shadow);text-align:center}.puzzlecard h2{font-size:24px;margin:6px 0 18px}.type{color:var(--purple);font-size:11px;font-weight:1000;letter-spacing:1.5px}.question{white-space:pre-line;background:linear-gradient(135deg,#f0edff,#e4faff);border-radius:20px;padding:23px 12px;font-size:clamp(20px,5vw,26px);font-weight:850;line-height:1.5;min-height:110px;display:flex;align-items:center;justify-content:center}
+.answer{margin:17px 0 10px;width:100%;height:57px;border:2px solid #e6e1fa;border-radius:16px;text-align:center;font-size:26px;font-weight:1000;color:var(--ink);background:#faf9ff}.answer:focus{outline:3px solid #d9d0ff;border-color:var(--purple)}
+.feedback{min-height:24px;font-weight:850;color:var(--pink);font-size:14px}.feedback.good{color:#149b72}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.key{height:50px;border-radius:14px;background:#eeeaff;color:var(--ink);font-size:21px;font-weight:1000;box-shadow:0 3px 0 #d2c9f2}.key.action{background:#ffe3ef;color:#b62d6c}.key.submit{background:var(--mint);color:#073e32}
+.hintbox{margin:12px 0;background:#fff6d9;padding:12px;border-radius:14px;text-align:left;font-size:14px;color:#66501a}.rowbtn{display:flex;gap:9px;margin-top:10px}.rowbtn>*{flex:1}
+.complete{text-align:center;background:#fff;border-radius:27px;padding:24px;box-shadow:var(--shadow);margin-top:14px}.stars{font-size:31px;letter-spacing:4px;margin:5px}.complete h2{margin:5px 0;font-size:25px}
+.list{display:grid;gap:9px}.list button{display:flex;align-items:center;gap:12px;background:white;border-radius:17px;padding:15px;text-align:left;color:var(--ink);font-weight:900}.list small{display:block;color:var(--muted);font-weight:500}.list button span:last-child{margin-left:auto;color:var(--purple)}
+.setting{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eee}.setting input{width:22px;height:22px;accent-color:var(--purple)}
+.note{color:#fff9;font-size:12px;text-align:center;margin:18px 5px 0}
+@media(min-width:520px){.mapgrid{grid-template-columns:repeat(5,1fr)}.app{padding-top:28px}}
+</style></head>
+<body><main class="app">
+<header class="top"><div class="brand">BRAINPOP <b>MATH</b></div><div class="spacer"></div><div class="coin">🪙 <span id="coins">100</span></div></header>
+
+<section id="home" class="screen active">
+ <div class="hero"><div class="eyebrow">YOUR PUZZLE ADVENTURE</div><h1>Ready to flex your brain?</h1><div class="muted"><span id="doneCount">0</span> of 50 levels completed</div><div class="progress"><i id="homeProgress" style="width:0%"></i></div><button class="primary" id="continueBtn">▶ PLAY LEVEL 1</button></div>
+ <div class="modes">
+  <button class="mode" data-go="daily"><span class="emoji">🌟</span><strong>Daily Challenge</strong><small>10 brain teasers</small></button>
+  <button class="mode" data-go="cross"><span class="emoji">➕</span><strong>Math Cross</strong><small>Quick equation drills</small></button>
+  <button class="mode" data-go="practice"><span class="emoji">🧠</span><strong>Practice Zone</strong><small>Replay any unlocked level</small></button>
+  <button class="mode" data-go="settings"><span class="emoji">⚙️</span><strong>Settings</strong><small>Sound, theme and progress</small></button>
+ </div>
+ <button class="secondary" id="mapBtn" style="margin-top:14px">🗺 VIEW LEVEL JOURNEY</button>
+</section>
+
+<section id="map" class="screen"><div class="sectionhead"><button class="back" data-home>←</button><h2>Level Journey</h2><span class="coin">50 levels</span></div><div class="mapgrid" id="mapGrid"></div></section>
+
+<section id="puzzle" class="screen">
+ <div class="puzzle-head"><button class="back" data-map>←</button><h2 id="levelTitle">LEVEL 1</h2><button class="hintcoin" id="hintBtn">💡 Hint</button></div>
+ <div class="pbar"><i id="levelProgress" style="width:2%"></i></div>
+ <article class="puzzlecard"><div class="type" id="puzzleType">NUMBER PATTERN</div><h2 id="puzzleName">Warm up</h2><div class="question" id="question"></div>
+ <input id="answer" class="answer" type="text" inputmode="numeric" autocomplete="off" placeholder="Your answer" aria-label="Your answer">
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="keypad" id="keypad"></div>
+ <div id="hintArea"></div>
+ </article>
+ <div class="complete" id="completeBox" hidden><div class="stars" id="earnedStars">⭐⭐⭐</div><h2>LEVEL COMPLETE!</h2><p id="explanation"></p><p style="font-weight:900;color:#149b72">🪙 +20 coins</p><button class="primary" id="nextBtn">NEXT LEVEL →</button><button class="secondary" id="backMapBtn" style="margin-top:9px">LEVEL MAP</button></div>
+</section>
+
+<section id="daily" class="screen"><div class="sectionhead"><button class="back" data-home>←</button><h2>Today's Challenge</h2></div><div class="hero"><div class="eyebrow">10 DAILY BRAIN TEASERS</div><h1>One day. Ten puzzles.</h1><div class="progress"><i id="dailyProgress" style="width:0%"></i></div><p id="dailyCount" class="muted">0 / 10 completed</p></div><div class="list" id="dailyList" style="margin-top:14px"></div></section>
+
+<section id="dailyplay" class="screen"><div class="sectionhead"><button class="back" data-daily>←</button><h2 id="dailyTitle">Daily Puzzle</h2></div><div class="puzzlecard"><div class="type">DAILY CHALLENGE</div><h2 id="dailyPromptTitle"></h2><div class="question" id="dailyQuestion"></div><input id="dailyAnswer" class="answer" inputmode="numeric" placeholder="Your answer"><div class="feedback" id="dailyFeedback"></div><button class="primary" id="dailyCheck">CHECK ANSWER</button><div id="dailyHint" class="hintbox" hidden></div><button class="secondary" id="dailyBack" style="margin-top:9px">BACK TO CHALLENGES</button></div></section>
+
+<section id="cross" class="screen"><div class="sectionhead"><button class="back" data-home>←</button><h2>Math Cross</h2></div><div class="hero"><div class="eyebrow">QUICK EQUATION CROSS</div><h1>Fill the missing numbers</h1><p class="muted">Solve each clue. Correct answers unlock the next mini-round.</p><div id="crossRound" style="font-size:20px;font-weight:900;white-space:pre-line;margin:18px 0"></div><input id="crossAnswer" class="answer" inputmode="numeric" placeholder="Missing number"><div class="feedback" id="crossFeedback"></div><button class="primary" id="crossCheck">CHECK</button></div></section>
+
+<section id="practice" class="screen"><div class="sectionhead"><button class="back" data-home>←</button><h2>Practice Zone</h2></div><div class="list" id="practiceList"></div></section>
+
+<section id="settings" class="screen"><div class="sectionhead"><button class="back" data-home>←</button><h2>Settings</h2></div><div class="hero"><div class="setting">Sound effects <input type="checkbox" id="soundToggle" checked></div><div class="setting">Music <input type="checkbox" id="musicToggle"></div><div class="setting">Haptic feedback <input type="checkbox" id="hapticToggle" checked></div><div class="setting">Dark appearance <input type="checkbox" id="darkToggle"></div><p class="muted">Progress is stored on this device in your browser.</p><button class="pinkbtn" id="resetBtn">RESET ALL PROGRESS</button><p class="muted">BrainPop Math • Version 1.0</p><p class="muted">Privacy: This offline demo stores game progress locally and does not send it to a server.</p></div></section>
+<p class="note">A little thinking goes a long way ✦ Play offline on this device</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const levels=[
+["PATTERN","Even steps","2 → 4 → 6 → ?",8,"Each jump is the same size.","Add 2 to 6.","6 + 2 = 8.","The sequence adds 2 each time."],
+["PATTERN","Count by fives","5 → 10 → 15 → ?",20,"Check the gap between terms.","Every jump is five.","15 + 5 = 20.","The next term is 20."],
+["EQUATION","Missing addend","12 + ? = 19",7,"What completes the total?","Subtract 12 from 19.","19 − 12 = 7.","19 − 12 = 7."],
+["EQUATION","Take away","30 − ? = 18",12,"Find the difference.","Undo the subtraction.","30 − 18 = 12.","The missing number is 12."],
+["PATTERN","Odd numbers","1 → 3 → 5 → 7 → ?",9,"The numbers skip one each time.","Add 2.","7 + 2 = 9.","The next odd number is 9."],
+["SHAPE","Shape values","★ = 4   ● = 3\n★ + ● + ★ = ?",11,"Replace each shape with its value.","There are two stars and one circle.","4 + 3 + 4 = 11.","Two stars and one circle total 11."],
+["GRID","Row sum","Row 1: 2 + 4 = 6\nRow 2: 3 + ? = 7\nFind ?",4,"Use the total shown for row two.","Subtract 3 from 7.","7 − 3 = 4.","The missing addend is 4."],
+["PATTERN","Double each time","3 → 6 → 12 → ?",24,"The terms grow by multiplication.","Each term is doubled.","12 × 2 = 24.","The next term is 24."],
+["EQUATION","Balance","? + 8 = 21",13,"Undo the plus eight.","Subtract 8 from 21.","21 − 8 = 13.","The missing number is 13."],
+["MIXED","Order of operations","4 × 3 + 2 = ?",14,"Multiply before adding.","4 × 3 is 12.","12 + 2 = 14.","The answer is 14."],
+["EQUATION","Find the factor","6 × ? = 42",7,"Think of the missing factor.","Divide 42 by 6.","42 ÷ 6 = 7.","The missing factor is 7."],
+["EQUATION","Missing divisor","56 ÷ ? = 8",7,"What number divides 56 to make 8?","56 divided by 8 gives the divisor.","56 ÷ 8 = 7.","The missing divisor is 7."],
+["PATTERN","Triple pattern","2 → 6 → 18 → ?",54,"Compare each term to the next.","Multiply by 3.","18 × 3 = 54.","The next term is 54."],
+["SHAPE","Triangle total","Triangle corners: 5, 7, 9\nCentre = sum of corners\nCentre = ?",21,"Combine all three corner values.","Add the corners.","5 + 7 + 9 = 21.","The centre is 21."],
+["MIXED","Two steps","(18 − 6) ÷ 3 = ?",4,"Work inside the brackets first.","18 − 6 = 12.","12 ÷ 3 = 4.","The answer is 4."],
+["GRID","Complete the row","Target total = 10\n5 + ? = 10",5,"The row must total ten.","Subtract five from ten.","10 − 5 = 5.","The missing value is 5."],
+["PATTERN","Square numbers","1 → 4 → 9 → 16 → ?",25,"These are square numbers.","They are 1², 2², 3², 4².","5² = 25.","The next square is 25."],
+["EQUATION","Two-step balance","3 × ? + 4 = 25",7,"Undo addition before division.","25 − 4 = 21.","21 ÷ 3 = 7.","The missing number is 7."],
+["PATTERN","Growing gaps","2 → 5 → 9 → 14 → ?",20,"Look at the gaps.","Add 3, then 4, then 5; next add 6.","14 + 6 = 20.","The next term is 20."],
+["SHAPE","Square perimeter","Square side = 4\nPerimeter = 4 × side\nPerimeter = ?",16,"A square has four equal sides.","Multiply the side by four.","4 × 4 = 16.","The perimeter is 16."],
+["GRID","Row rule","2   3   5\n4   6   10\n7   8   ?",15,"Use the same rule in every row.","The third value is the sum of the first two.","7 + 8 = 15.","The missing value is 15."],
+["PATTERN","Alternating sequences","3, 8, 6, 11, 9, ?",14,"There are two sequences interleaved.","Odd positions rise by 3; even positions do too.","11 + 3 = 14.","The next even-position term is 14."],
+["EQUATION","Two relationships","A + B = 26\nA − B = 8\nFind A.",17,"Add the equations to eliminate B.","2A = 34.","34 ÷ 2 = 17.","A is 17."],
+["MIXED","Multiply and divide first","24 ÷ 3 + 5 × 2 = ?",18,"Division and multiplication come before addition.","24 ÷ 3 = 8 and 5 × 2 = 10.","8 + 10 = 18.","The answer is 18."],
+["GRID","Neighbour average","Neighbours: 2, 4, 6, 8\nCentre = their average\nCentre = ?",5,"Average means sum divided by count.","Add the four neighbours and divide by 4.","20 ÷ 4 = 5.","The centre is 5."],
+["PATTERN","Double plus one","2, 5, 11, 23, ?",47,"Each step uses two operations.","Double the previous number, then add one.","23 × 2 + 1 = 47.","The next term is 47."],
+["SHAPE","Hexagon perimeter","A regular hexagon has 6 sides.\nEach side = 3\nPerimeter = ?",18,"Perimeter adds all six sides.","Six sides, each length three.","6 × 3 = 18.","The perimeter is 18."],
+["EQUATION","Ratio reasoning","Red : Blue = 2 : 3\nTotal = 25\nBlue = ?",15,"There are five equal parts.","Each part is 25 ÷ 5 = 5.","3 × 5 = 15.","Blue has 15 counters."],
+["PATTERN","Growing differences","4, 7, 13, 22, 34, ?",49,"Compare consecutive gaps.","The gaps are 3, 6, 9, 12.","34 + 15 = 49.","The next gap is 15; answer 49."],
+["CROSS","Math cross","Across: 8 × 3 = ?\nDown check: ? − 7 = 17",24,"Both clues share the same blank.","The across clue gives the value.","8 × 3 = 24; 24 − 7 = 17.","24 satisfies both clues."],
+["MIXED","Three-step chain","Start at 5: ×4, then −6,\nthen ÷2. Final value = ?",7,"Follow the operations in order.","5 × 4 = 20; then subtract 6.","14 ÷ 2 = 7.","The final value is 7."],
+["PATTERN","Cube numbers","1, 8, 27, 64, ?",125,"These are cube numbers.","They are 1³, 2³, 3³, 4³.","5³ = 125.","The next cube is 125."],
+["EQUATION","Factor pair","x × y = 48\nx + y = 14\nSmaller value x = ?",6,"Find factors of 48 that add to 14.","The pair is 6 and 8.","The smaller factor is 6.","The pair is 6 and 8; smaller value 6."],
+["GRID","Square then add","3   4   13\n5   2   27\n6   3   ?",39,"Square the first number, then add the second.","6 squared is 36.","36 + 3 = 39.","The missing value is 39."],
+["PATTERN","Alternating operations","2, 6, 7, 21, 22, ?",66,"The operations alternate.","Multiply by 3, then add 1.","22 × 3 = 66.","The next operation is ×3."],
+["SHAPE","Triangle perimeter","Triangle sides: 7, 8, 9\nPerimeter = ?",24,"Add the outside side lengths.","Add all three sides.","7 + 8 + 9 = 24.","The perimeter is 24."],
+["MIXED","Reverse the process","A number is ×5, then +9,\ngiving 44. Original number = ?",7,"Undo the last operation first.","44 − 9 = 35.","35 ÷ 5 = 7.","The original number is 7."],
+["PATTERN","Prime numbers","2, 3, 5, 7, 11, ?",13,"These are consecutive primes.","A prime has exactly two positive factors.","The next prime after 11 is 13.","The next prime is 13."],
+["EQUATION","Fraction of a total","3/4 of a number is 27.\nFind the number.",36,"If three quarters is 27, one quarter is 9.","Multiply one quarter by four.","9 × 4 = 36.","The number is 36."],
+["GRID","Multiply then add","2   5   12\n3   4   14\n4   6   ?",26,"Multiply the first two values, then add 2.","4 × 6 = 24.","24 + 2 = 26.","The missing value is 26."],
+["MIXED","Two equations","2x + y = 19\nx − y = 2\nFind x.",7,"From the second equation, y = x − 2.","Substitute: 2x + x − 2 = 19.","3x = 21, so x = 7.","x equals 7."],
+["PATTERN","Nested differences","1, 2, 4, 7, 11, 16, ?",22,"Look at the differences.","The gaps are 1, 2, 3, 4, 5.","16 + 6 = 22.","The next gap is 6; answer 22."],
+["EQUATION","Integer pair","x + y = 17\nx − y = 5\nFind x × y.",66,"Solve the two equations first.","Adding gives 2x = 22, so x=11.","Then y=6; 11 × 6 = 66.","The product is 66."],
+["GRID","Number machine","Input 2 → 7\nInput 4 → 19\nInput 6 → ?\nRule: input² + 3",39,"Square the input, then add 3.","6 squared is 36.","36 + 3 = 39.","The output is 39."],
+["PATTERN","Add previous two","2, 3, 5, 8, 13, ?",21,"Each term combines the previous two.","8 + 13 gives the next term.","8 + 13 = 21.","The next term is 21."],
+["MIXED","Multi-operation","(9 × 8 − 12) ÷ 6 = ?",10,"Multiply first, then subtract.","9×8 = 72; 72−12 = 60.","60 ÷ 6 = 10.","The result is 10."],
+["SHAPE","Circle circumference","Radius = 5; use π = 3.\nCircumference = 2 × π × r",30,"Use the formula shown.","2 × 3 × 5.","6 × 5 = 30.","The circumference is 30 units."],
+["EQUATION","Consecutive integers","Three consecutive integers\nadd to 72. Largest = ?",25,"The middle integer is one third of 72.","The numbers are 23, 24, 25.","24 + 1 = 25.","The largest integer is 25."],
+["GRID","Two-part grid rule","2   3   7\n4   5   21\n6   7   ?\nRule: a × b + a",48,"Multiply the first two, then add the first.","6 × 7 = 42.","42 + 6 = 48.","The result is 48."],
+["MIXED","Grand finale","A number is doubled, 6 added,\nthen divided by 4. Result = 8.\nOriginal number = ?",13,"Reverse the steps in reverse order.","8×4 = 32, then subtract 6.","26 ÷ 2 = 13.","The original number is 13."]
+];
+const daily=[
+["4, 8, 12, ?",16,"Add four each time.","The gap is four.","12 + 4 = 16.","The next number is 16."],
+["? − 9 = 14",23,"Undo subtraction.","Add 9 to 14.","14 + 9 = 23.","The missing number is 23."],
+["2, 4, 8, 16, ?",32,"Each term doubles.","Multiply 16 by 2.","16 × 2 = 32.","The answer is 32."],
+["7 × ? = 63",9,"Find the missing factor.","63 divided by 7.","63 ÷ 7 = 9.","The answer is 9."],
+["1, 4, 9, 16, ?",25,"These are square numbers.","Next is five squared.","5 × 5 = 25.","The answer is 25."],
+["18 ÷ 3 + 4 = ?",10,"Divide before adding.","18÷3 = 6.","6 + 4 = 10.","The answer is 10."],
+["2x + 6 = 20; x = ?",7,"Subtract six, then divide by two.","20−6 = 14.","14÷2 = 7.","x is 7."],
+["3, 6, 10, 15, ?",21,"The gaps grow by one.","Add 3, 4, 5, then 6.","15 + 6 = 21.","The answer is 21."],
+["4 × 6 = ?",24,"Multiply the two values.","Four groups of six.","4 × 6 = 24.","The answer is 24."],
+["(30 − 6) ÷ 3 + 2 = ?",10,"Brackets first.","30−6 = 24; 24÷3 = 8.","8 + 2 = 10.","The answer is 10."]
+];
+let state={coins:100,unlocked:1,completed:[],stars:{},dailyDone:[],sound:true,music:false,haptic:true,dark:false};
+try{const saved=JSON.parse(localStorage.getItem("brainpop-math-state")||"{}");state={...state,...saved};}catch(e){}
+let current=1,hint=0,attempts=0,won=false,dailyCurrent=1,crossIndex=0;
+const crossPuzzles=[["6 × 4 = ?",24],["30 − ? = 6",24],["42 ÷ 7 = ?",6],["9 × ? = 81",9],["? + 17 = 40",23]];
+function save(){localStorage.setItem("brainpop-math-state",JSON.stringify(state));refreshHeader()}
+function refreshHeader(){ $("coins").textContent=state.coins;$("doneCount").textContent=state.completed.length;$("homeProgress").style.width=(state.completed.length/50*100)+"%";$("continueBtn").textContent="▶ PLAY LEVEL "+state.unlocked}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
+function openMap(){renderMap();show("map")}
+function renderMap(){let html="";for(let i=1;i<=50;i++){if(i%10===1&&i>1)html+=`<div class="milestone">✧ ${i-1} LEVEL MILESTONE ✧</div>`;let done=state.completed.includes(i),open=i<=state.unlocked;html+=`<button class="node ${done?"done":open?"open":""} ${i===state.unlocked?"current":""}" ${open?`onclick="startLevel(${i})"`:"disabled"}>${done?"✓":open?"✦":"🔒"}<small>${i===state.unlocked?"PLAY":done?"DONE":"LEVEL"}</small>${i}</button>`} $("mapGrid").innerHTML=html}
+function startLevel(id){current=id;hint=0;attempts=0;won=false;$("answer").value="";$("feedback").textContent="";$("hintArea").innerHTML="";$("completeBox").hidden=true;const p=levels[id-1];$("levelTitle").textContent="LEVEL "+id;$("levelProgress").style.width=(id/50*100)+"%";$("puzzleType").textContent=p[0];$("puzzleName").textContent=p[1];$("question").textContent=p[2];buildKeys();show("puzzle")}
+function buildKeys(){const keys=["1","2","3","4","5","6","7","8","9","⌫","0","✓"];$("keypad").innerHTML=keys.map(k=>`<button class="key ${k==="✓"?"submit":k==="⌫"?"action":""}" data-key="${k}">${k}</button>`).join("");$("keypad").querySelectorAll("button").forEach(b=>b.onclick=()=>{let k=b.dataset.key;if(k==="✓")submit();else if(k==="⌫")$("answer").value=$("answer").value.slice(0,-1);else $("answer").value+=$("answer").value.length<7?k:""})}
+function submit(){if(won)return;const p=levels[current-1],v=Number($("answer").value);attempts++;if($("answer").value.trim()===""||!Number.isFinite(v)){say("Enter an answer first.");return}if(v===p[3]){won=true;$("feedback").textContent="Brilliant! That's correct."; $("feedback").className="feedback good";let earned=hint===0&&attempts===1?3:hint<=1?2:1;$("earnedStars").textContent="★".repeat(earned)+"☆".repeat(3-earned);$("explanation").textContent=p[7];$("completeBox").hidden=false;if(!state.completed.includes(current)){state.completed.push(current);state.stars[current]=earned;state.coins+=20;if(current===state.unlocked&&state.unlocked<50)state.unlocked++;save()}$("nextBtn").textContent=current<50?"NEXT LEVEL →":"FINISH";}else{say("Not quite. Look at the rule and try again.");$("answer").classList.remove("shake");void $("answer").offsetWidth;$("answer").classList.add("shake")}}
+function say(t){$("feedback").textContent=t;$("feedback").className="feedback"}
+$("hintBtn").onclick=()=>{if(hint>=3){say("You've used all three hints.");return}let cost=hint===0?5:10;if(state.coins<cost){say("Not enough coins for a hint.");return}state.coins-=cost;hint++;save();let p=levels[current-1];$("hintArea").innerHTML=`<div class="hintbox"><b>HINT ${hint}</b><br>${p[3+hint]}</div>`;say("A little clue to help you.");};
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});
+$("nextBtn").onclick=()=>current<50?startLevel(current+1):openMap();$("backMapBtn").onclick=openMap;
+$("continueBtn").onclick=()=>startLevel(state.unlocked);$("mapBtn").onclick=openMap;
+document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>show("home"));document.querySelectorAll("[data-map]").forEach(b=>b.onclick=openMap);
+document.querySelectorAll("[data-daily]").forEach(b=>b.onclick=()=>show("daily"));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{let s=b.dataset.go;if(s==="daily")renderDaily();if(s==="practice")renderPractice();if(s==="cross")renderCross();if(s==="settings")loadSettings();show(s)});
+function renderPractice(){$("practiceList").innerHTML=levels.map((p,i)=>`<button onclick="startLevel(${i+1})"><b>${i+1}.</b><span>${p[1]}<small>${p[0]} • ${i<10?"Easy":i<20?"Easy+":i<30?"Medium":i<40?"Hard":"Expert"}</small></span><span>REPLAY →</span></button>`).join("")}
+function dayKey(){let d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function getDailyDone(){let key=dayKey();if(state.dailyDate!==key){state.dailyDate=key;state.dailyDone=[];save()}return state.dailyDone}
+function renderDaily(){let done=getDailyDone();$("dailyCount").textContent=done.length+" / 10 completed";$("dailyProgress").style.width=done.length*10+"%";$("dailyList").innerHTML=daily.map((p,i)=>`<button onclick="startDaily(${i+1})"><b>${done.includes(i+1)?"✓":"✦"}</b><span>DAILY PUZZLE ${i+1}<small>${done.includes(i+1)?"Completed":"Tap to play"}</small></span><span>${done.includes(i+1)?"DONE":"PLAY →"}</span></button>`).join("")}
+function startDaily(id){dailyCurrent=id;$("dailyTitle").textContent="Daily Puzzle "+id;$("dailyPromptTitle").textContent="Brain teaser";$("dailyQuestion").textContent=daily[id-1][0];$("dailyAnswer").value="";$("dailyFeedback").textContent="";$("dailyHint").hidden=true;show("dailyplay")}
+$("dailyCheck").onclick=()=>{let p=daily[dailyCurrent-1];if(Number($("dailyAnswer").value)===p[1]){let done=getDailyDone();if(!done.includes(dailyCurrent)){state.dailyDone.push(dailyCurrent);state.coins+=5;if(state.dailyDone.length===10)state.coins+=25;save()}$("dailyFeedback").textContent="Correct! +5 coins";$("dailyFeedback").className="feedback good";$("dailyHint").hidden=false;$("dailyHint").textContent=p[4]}else{$("dailyFeedback").textContent="Try again. "+p[2];$("dailyFeedback").className="feedback"}};
+$("dailyBack").onclick=()=>{renderDaily();show("daily")};
+function renderCross(){crossIndex=0;setCross()}
+function setCross(){$("crossRound").textContent="ROUND "+(crossIndex+1)+" OF "+crossPuzzles.length+"\n"+crossPuzzles[crossIndex][0];$("crossAnswer").value="";$("crossFeedback").textContent=""}
+$("crossCheck").onclick=()=>{if(Number($("crossAnswer").value)===crossPuzzles[crossIndex][1]){crossIndex++;if(crossIndex>=crossPuzzles.length){$("crossRound").textContent="🏆 Math Cross complete!\nYou solved all five clues."; $("crossFeedback").textContent="Great work!";$("crossFeedback").className="feedback good";$("crossCheck").textContent="PLAY AGAIN";crossIndex=0;$("crossCheck").onclick=()=>{ $("crossCheck").textContent="CHECK";setCross();$("crossCheck").onclick=checkCross};}else{ $("crossFeedback").textContent="Correct! Next clue."; $("crossFeedback").className="feedback good";setTimeout(setCross,500)}}else{$("crossFeedback").textContent="Not quite. Try again."}};
+function checkCross(){if(Number($("crossAnswer").value)===crossPuzzles[crossIndex][1]){crossIndex++;if(crossIndex>=crossPuzzles.length){$("crossRound").textContent="🏆 Math Cross complete!\nYou solved all five clues.";$("crossFeedback").textContent="Great work!";$("crossFeedback").className="feedback good";$("crossCheck").textContent="PLAY AGAIN";crossIndex=-1}else{setCross()}}else $("crossFeedback").textContent="Not quite. Try again."}
+function loadSettings(){$("soundToggle").checked=state.sound;$("musicToggle").checked=state.music;$("hapticToggle").checked=state.haptic;$("darkToggle").checked=state.dark}
+["sound","music","haptic","dark"].forEach(k=>$(k+"Toggle").onchange=e=>{state[k]=e.target.checked;save();document.body.style.filter=state.dark?"brightness(.78)":"none"});
+$("resetBtn").onclick=()=>{if(confirm("Reset all BrainPop Math progress on this device?")){state={coins:100,unlocked:1,completed:[],stars:{},dailyDone:[],sound:true,music:false,haptic:true,dark:false};save();refreshHeader();openMap();}};
+refreshHeader();loadSettings();document.body.style.filter=state.dark?"brightness(.78)":"none";
+</script></body></html>
