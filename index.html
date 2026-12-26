@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#21184f,#5941ad 58%,#8656d6);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
 button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
 .app{width:min(100%,620px);min-height:100vh;margin:auto;padding:20px 16px 34px}
-.top{display:flex;align-items:center;gap:12px;color:white;margin:4px 2px 20px}.brand{font-size:13px;letter-spacing:3px;font-weight:1000}.brand b{display:block;color:var(--yellow);font-size:29px;letter-spacing:0;line-height:1.1}.spacer{flex:1}.coin{background:#ffffff20;border:1px solid #ffffff35;padding:9px 13px;border-radius:16px;font-weight:900}
+.top{display:flex;align-items:center;gap:12px;color:white;margin:4px 2px 20px}.brand{font-size:13px;letter-spacing:3px;font-weight:1000}.brand b{display:block;color:var(--yellow);font-size:29px;letter-spacing:0;line-height:1.1}.spacer{flex:1}.coin{background:#ffffff20;border:1px solid #ffffff35;padding:9px 13px;border-radius:16px;font-weight:900}.coin-shortcut{color:white;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 3px 0 #ffffff18;transition:transform .15s,background .15s}.coin-shortcut:hover{background:#ffffff32;transform:translateY(-1px)}.coin-shortcut:active{transform:scale(.97)}.player-status{display:flex;align-items:center;gap:8px;color:#fff;font-size:12px;font-weight:850;margin:-10px 2px 15px;min-height:25px}.player-avatar{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:#ffffff24;border:2px solid transparent;font-size:17px}.player-status .profile-name{padding:4px 8px;border-radius:99px;background:#ffffff20}.player-status .profile-badge{font-size:15px}
 .screen{display:none;animation:rise .24s ease}.screen.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
 .hero,.panel{background:var(--card);border-radius:28px;padding:22px;box-shadow:var(--shadow)}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--purple);font-weight:1000}.hero h1{font-size:clamp(26px,7vw,36px);line-height:1.1;margin:8px 0;color:var(--ink)}.muted{color:var(--muted)}.progress{height:9px;border-radius:99px;background:#e9e5fb;overflow:hidden;margin:15px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--mint));border-radius:99px;transition:width .3s}
 .primary,.secondary,.pinkbtn{width:100%;padding:15px 18px;border-radius:17px;font-weight:1000;letter-spacing:.3px}.primary{color:white;background:linear-gradient(100deg,#7252f4,#9b57e8);box-shadow:0 7px 0 #5035b7}.primary:active,.secondary:active,.pinkbtn:active,.key:active{transform:translateY(2px);filter:brightness(.96)}.secondary{background:#eeeaff;color:var(--purple)}.pinkbtn{background:#ffe6f0;color:#c42b70}
@@ -22,14 +22,103 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}button:foc
 .feedback{min-height:24px;font-weight:850;color:var(--pink);font-size:14px}.feedback.good{color:#149b72}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.key{height:50px;border-radius:14px;background:#eeeaff;color:var(--ink);font-size:21px;font-weight:1000;box-shadow:0 3px 0 #d2c9f2}.key.action{background:#ffe3ef;color:#b62d6c}.key.submit{background:var(--mint);color:#073e32}
 .hintbox{margin:12px 0;background:#fff6d9;padding:12px;border-radius:14px;text-align:left;font-size:14px;color:#66501a}.rowbtn{display:flex;gap:9px;margin-top:10px}.rowbtn>*{flex:1}
-.complete{text-align:center;background:#fff;border-radius:27px;padding:24px;box-shadow:var(--shadow);margin-top:14px}.stars{font-size:31px;letter-spacing:4px;margin:5px}.complete h2{margin:5px 0;font-size:25px}
+.complete[hidden]{display:none!important}
+.complete{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:#17113dcc;backdrop-filter:blur(5px);margin:0;overflow:hidden}
+.complete-dialog{position:relative;z-index:2;width:min(100%,460px);max-height:calc(100% - 24px);overflow-y:auto;text-align:center;background:#fff;border-radius:27px;padding:clamp(18px,4vh,28px);box-shadow:0 24px 70px #100b3566;animation:completePop .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes completePop{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.complete-message{font-size:clamp(18px,4vw,22px);font-weight:1000;color:var(--purple);margin:8px 0}
+.stars{font-size:31px;letter-spacing:4px;margin:5px}.complete h2{margin:5px 0;font-size:25px}
+.celebration-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.celebration-rain span{position:absolute;top:-50px;font-size:clamp(22px,4vw,34px);animation:emojiFall var(--fall-time,2.6s) linear var(--fall-delay,0s) forwards;will-change:transform,opacity}
+@keyframes emojiFall{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translate3d(var(--drift,20px),110vh,0) rotate(420deg);opacity:0}}
+@media(max-height:500px){.complete{padding:8px}.complete-dialog{padding:12px;max-height:calc(100% - 12px)}.complete-dialog .stars{font-size:24px;margin:2px}.complete-dialog h2{font-size:20px}.complete-message{font-size:17px;margin:4px 0}.complete-dialog p{margin:6px 0}.complete-dialog .primary,.complete-dialog .secondary{padding:10px 12px}}
 .list{display:grid;gap:9px}.list button{display:flex;align-items:center;gap:12px;background:white;border-radius:17px;padding:15px;text-align:left;color:var(--ink);font-weight:900}.list small{display:block;color:var(--muted);font-weight:500}.list button span:last-child{margin-left:auto;color:var(--purple)}
 .setting{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #eee}.setting input{width:22px;height:22px;accent-color:var(--purple)}
 .note{color:#fff9;font-size:12px;text-align:center;margin:18px 5px 0}
 @media(min-width:520px){.mapgrid{grid-template-columns:repeat(5,1fr)}.app{padding-top:28px}}
+
+/* Responsive iframe layout: keep the game inside the embedded viewport
+   and allow the game area to scroll when a screen is taller than the iframe. */
+html{width:100%;min-height:100%;overflow-x:hidden}
+body{width:100%;min-height:100%;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
+.app{width:min(100%,760px);min-height:100dvh;margin:0 auto;padding:clamp(8px,2.2vh,20px) clamp(8px,2vw,16px) clamp(12px,3vh,34px)}
+.top{margin:0 2px clamp(8px,2.2vh,20px)}
+.hero,.panel{padding:clamp(12px,2.8vh,22px);border-radius:clamp(18px,3vw,28px)}
+.mode{min-height:0;padding:clamp(10px,2vh,16px)}
+.note{margin-top:clamp(8px,2vh,18px)}
+.puzzlecard{padding:clamp(12px,2.8vh,22px);border-radius:clamp(18px,3vw,28px)}
+.question{padding:clamp(12px,2.8vh,23px) 10px;min-height:clamp(76px,18vh,110px)}
+.answer{height:clamp(42px,11vh,57px);margin:clamp(8px,2vh,17px) 0 8px}
+.keypad{gap:clamp(5px,1.5vh,8px);margin-top:6px}
+.key{height:clamp(34px,9vh,50px)}
+@media(max-height:500px){
+  .app{padding-top:7px;padding-bottom:10px}
+  .top{margin-bottom:8px}
+  .brand b{font-size:24px}
+  .coin{padding:6px 10px}
+  .hero,.panel{padding:12px;border-radius:18px}
+  .hero h1{font-size:clamp(22px,5vh,29px);margin:5px 0}
+  .progress{margin:8px 0}
+  .modes{gap:7px;margin-top:9px}
+  .mode{padding:8px 10px;border-radius:14px}
+  .mode .emoji{font-size:20px}
+  .mode strong{font-size:14px;margin:3px 0}
+  .sectionhead{margin-bottom:8px}
+  .sectionhead h2,.puzzle-head h2{font-size:18px}
+  .puzzle-head{margin-bottom:7px}
+  .pbar{margin-bottom:8px}
+  .puzzlecard{padding:10px;border-radius:18px}
+  .puzzlecard h2{font-size:19px;margin:3px 0 8px}
+  .question{min-height:58px;padding:8px;font-size:clamp(17px,4vh,22px);line-height:1.3}
+  .answer{height:38px;font-size:21px;margin:7px 0 4px}
+  .feedback{min-height:18px;font-size:12px}
+  .keypad{gap:5px;margin-top:4px}
+  .key{height:32px;border-radius:10px;font-size:18px}
+  .hintbox{margin:7px 0;padding:8px;font-size:12px}
+  .complete{padding:12px;margin-top:8px}
+  .note{font-size:10px;margin-top:7px}
+}
+@media(max-width:400px){
+  .mapgrid{gap:7px}
+  .node{border-radius:15px}
+  .modes{gap:7px}
+}
+ .shop-section{margin-top:14px;background:#fff;border-radius:22px;padding:16px;box-shadow:var(--shadow)}.shop-section h3{margin:0 0 12px;color:var(--ink)}.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shop-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 9px;border:1px solid #eee9ff;border-radius:17px;background:#fbfaff}.shop-icon{font-size:29px}.shop-item b{font-size:14px}.shop-item small{font-size:11px;color:var(--muted);min-height:26px}.shop-item strong{color:var(--purple)}.shop-item button{width:100%;padding:9px 8px;border-radius:12px;font-size:12px}.shop-item button:disabled{opacity:.55;cursor:default}.collection{padding:12px;border-radius:14px;background:#f3efff;color:var(--ink);font-weight:700}.shop-hero{margin-bottom:12px}
+ @media(max-width:360px){.shop-grid{grid-template-columns:1fr}}.galaxy-theme{background:radial-gradient(circle at 15% 15%,#5845a6 0,#161b50 45%,#090d2d 100%)!important}.celebration-unlocked .complete-dialog{box-shadow:0 0 0 4px #ffd05a,0 24px 70px #100b3566}
+
+/* Brainpop visual refresh: playful 3D-style tiles, glossy icon art and motion. */
+.mode{position:relative;isolation:isolate;overflow:hidden;border:1px solid #ffffffd9;transform:translateZ(0);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,background .28s}
+.mode:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#ffffffd9 0%,#fff 42%,#e9e4ff 100%);z-index:-2}
+.mode:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-42px;top:-48px;background:radial-gradient(circle at 30% 28%,#fff9,#bbaaff55 42%,#7959e51c 70%);z-index:-1;transition:transform .35s}
+.mode:hover{transform:translateY(-6px) rotateX(3deg);box-shadow:0 18px 30px #160d4a35}
+.mode:hover:after{transform:scale(1.35)}
+.mode .emoji{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:19px;font-size:35px;line-height:1;background:linear-gradient(145deg,#fff,#e9e4ff);box-shadow:inset 3px 3px 7px #ffffff, inset -5px -6px 10px #a99be955,0 7px 0 #b5a9e8,0 12px 18px #51408a35;text-shadow:0 3px 0 #0002;transform:perspective(150px) rotateX(8deg) rotateY(-7deg);animation:iconBob 3.2s ease-in-out infinite}
+.mode:nth-child(2) .emoji{animation-delay:.25s}.mode:nth-child(3) .emoji{animation-delay:.5s}.mode:nth-child(4) .emoji{animation-delay:.75s}
+@keyframes iconBob{0%,100%{transform:perspective(150px) translateY(0) rotateX(8deg) rotateY(-7deg)}50%{transform:perspective(150px) translateY(-5px) rotateX(2deg) rotateY(7deg)}}
+.primary#continueBtn{position:relative;animation:playDance 1.8s ease-in-out infinite;transform-origin:center;box-shadow:0 8px 0 #5035b7,0 12px 24px #6244d655;transition:filter .2s,box-shadow .2s}
+.primary#continueBtn:before{content:"";position:absolute;inset:2px;border-radius:14px;background:linear-gradient(110deg,transparent 15%,#ffffff55 48%,transparent 78%);transform:translateX(-130%);animation:playShine 3s ease-in-out infinite;pointer-events:none}
+.primary#continueBtn:hover{filter:brightness(1.12);box-shadow:0 8px 0 #5035b7,0 16px 30px #6244d677}
+@keyframes playDance{0%,100%{transform:translateY(0) rotate(0)}10%{transform:translateY(-3px) rotate(-1deg)}20%{transform:translateY(0) rotate(1deg)}30%{transform:translateY(-2px) rotate(0)}40%,90%{transform:translateY(0) rotate(0)}}
+@keyframes playShine{0%,55%{transform:translateX(-130%)}78%,100%{transform:translateX(130%)}}
+.shop-item{position:relative;overflow:hidden;transform:translateZ(0);transition:transform .25s,box-shadow .25s,border-color .25s;background:linear-gradient(150deg,#fff 0%,#faf8ff 60%,#eeeaff 100%);box-shadow:0 5px 0 #e2dcf5,0 9px 18px #3b2c7510}
+.shop-item:hover{transform:translateY(-4px) perspective(500px) rotateX(2deg);box-shadow:0 9px 0 #d6cef0,0 16px 24px #3b2c7522;border-color:#c8baff}
+.shop-icon{display:flex;align-items:center;justify-content:center;width:66px;height:66px;border-radius:21px;font-size:39px;background:radial-gradient(circle at 30% 22%,#fff 0 8%,#fff8 9% 22%,transparent 23%),linear-gradient(145deg,#fff,#dcd4ff 70%,#b5a5f0);box-shadow:inset 3px 3px 7px #fff, inset -6px -7px 12px #8573c655,0 7px 0 #a89bd5,0 12px 18px #39276d30;text-shadow:0 4px 0 #0002;transform:perspective(180px) rotateX(7deg) rotateY(-8deg);animation:shopFloat 3.4s ease-in-out infinite}
+.shop-item:nth-child(2n) .shop-icon{animation-delay:.45s}.shop-item:nth-child(3n) .shop-icon{animation-delay:.9s}
+@keyframes shopFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:2deg}}
+.shop-buy,.shop-item>button{transition:transform .18s,filter .18s,box-shadow .18s}.shop-buy:hover,.shop-item>button:not(:disabled):hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 5px 12px #5a43a333}
+.shop-item button:disabled{opacity:.72;background:#dff7ee;color:#14815f}
+.coin-shortcut{transition:transform .22s,box-shadow .22s}.coin-shortcut:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 8px 20px #09052d55}
+.screen.active{animation:screenEnter .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes screenEnter{from{opacity:0;transform:translateY(13px) scale(.99);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.mode .emoji,.shop-icon,#continueBtn,#continueBtn:before{animation:none!important}.mode,.shop-item,.screen.active{transition:none;animation:none}}
+
+
+/* Requested text-only update: blue bold mode titles and pure-black small text. */
+.mode strong{color:#1769D2;font-weight:1000}
+small{color:#000!important;font-weight:700}
 </style></head>
 <body><main class="app">
-<header class="top"><div class="brand">BRAINPOP <b>MATH</b></div><div class="spacer"></div><div class="coin">🪙 <span id="coins">100</span></div></header>
+<header class="top"><div class="brand">BRAINPOP <b>MATH</b></div><div class="spacer"></div><button class="coin coin-shortcut" id="coinShopShortcut" type="button" aria-label="Open Brainpop Coin Shop">🪙 <span id="coins">100</span> <span aria-hidden="true">›</span></button></header><div class="player-status" id="playerStatus" aria-live="polite"><span class="player-avatar" id="playerAvatar">🧠</span><span class="profile-name" id="playerTitle">Brain Explorer</span><span class="profile-badge" id="playerBadges"></span></div>
 
 <section id="home" class="screen active">
  <div class="hero"><div class="eyebrow">YOUR PUZZLE ADVENTURE</div><h1>Ready to flex your brain?</h1><div class="muted"><span id="doneCount">0</span> of 50 levels completed</div><div class="progress"><i id="homeProgress" style="width:0%"></i></div><button class="primary" id="continueBtn">▶ PLAY LEVEL 1</button></div>
@@ -39,7 +128,8 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}button:foc
   <button class="mode" data-go="practice"><span class="emoji">🧠</span><strong>Practice Zone</strong><small>Replay any unlocked level</small></button>
   <button class="mode" data-go="settings"><span class="emoji">⚙️</span><strong>Settings</strong><small>Sound, theme and progress</small></button>
  </div>
- <button class="secondary" id="mapBtn" style="margin-top:14px">🗺 VIEW LEVEL JOURNEY</button>
+ <button class="primary" id="shopBtn" style="margin-top:14px">🛍️ BRAINPOP COIN SHOP</button>
+ <button class="secondary" id="mapBtn" style="margin-top:10px">🗺 VIEW LEVEL JOURNEY</button>
 </section>
 
 <section id="map" class="screen"><div class="sectionhead"><button class="back" data-home>←</button><h2>Level Journey</h2><span class="coin">50 levels</span></div><div class="mapgrid" id="mapGrid"></div></section>
@@ -53,7 +143,7 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}button:foc
  <div class="keypad" id="keypad"></div>
  <div id="hintArea"></div>
  </article>
- <div class="complete" id="completeBox" hidden><div class="stars" id="earnedStars">⭐⭐⭐</div><h2>LEVEL COMPLETE!</h2><p id="explanation"></p><p style="font-weight:900;color:#149b72">🪙 +20 coins</p><button class="primary" id="nextBtn">NEXT LEVEL →</button><button class="secondary" id="backMapBtn" style="margin-top:9px">LEVEL MAP</button></div>
+ <div class="complete" id="completeBox" hidden role="dialog" aria-modal="true" aria-labelledby="completeHeading"><div class="celebration-rain" id="celebrationRain" aria-hidden="true"></div><div class="complete-dialog"><div class="stars" id="earnedStars">⭐⭐⭐</div><p class="complete-message">Brilliant! That's correct.</p><h2 id="completeHeading">LEVEL COMPLETE!</h2><p id="explanation"></p><p id="coinRewardText" style="font-weight:900;color:#149b72">🪙 +20 coins</p><button class="primary" id="nextBtn">NEXT LEVEL →</button><button class="secondary" id="backMapBtn" style="margin-top:9px">LEVEL MAP</button></div></div>
 </section>
 
 <section id="daily" class="screen"><div class="sectionhead"><button class="back" data-home>←</button><h2>Today's Challenge</h2></div><div class="hero"><div class="eyebrow">10 DAILY BRAIN TEASERS</div><h1>One day. Ten puzzles.</h1><div class="progress"><i id="dailyProgress" style="width:0%"></i></div><p id="dailyCount" class="muted">0 / 10 completed</p></div><div class="list" id="dailyList" style="margin-top:14px"></div></section>
@@ -64,6 +154,32 @@ button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}button:foc
 
 <section id="practice" class="screen"><div class="sectionhead"><button class="back" data-home>←</button><h2>Practice Zone</h2></div><div class="list" id="practiceList"></div></section>
 
+<section id="shop" class="screen">
+ <div class="sectionhead"><button class="back" data-home>←</button><h2>Brainpop Coin Shop</h2><span class="coin">🪙 <span id="shopCoins">100</span></span></div>
+ <div class="hero shop-hero"><div class="eyebrow">YOUR REWARDS, YOUR WAY</div><h1>Spend your coins!</h1><p class="muted">Earn coins by playing and exchange them for helpful boosts and game rewards.</p></div>
+ <div class="shop-section"><h3>⚡ Power-ups</h3><div class="shop-grid">
+  <article class="shop-item"><div class="shop-icon">💡</div><b>Hint Booster</b><small>One free hint in a level.</small><strong>10 🪙</strong><button class="secondary shop-buy" data-item="hint">BUY</button><small id="owned-hint">Owned: 0</small></article>
+  <article class="shop-item"><div class="shop-icon">⏭️</div><b>Skip Ticket</b><small>Complete and move past your current level.</small><strong>100 🪙</strong><button class="secondary shop-buy" data-item="skip">BUY</button><small id="owned-skip">Owned: 0</small><button class="pinkbtn" id="useSkipBtn" style="padding:8px">USE ON CURRENT LEVEL</button></article>
+  <article class="shop-item"><div class="shop-icon">½</div><b>50/50 Power</b><small>Reveal a free clue when your next level begins.</small><strong>20 🪙</strong><button class="secondary shop-buy" data-item="fifty">BUY</button><small id="owned-fifty">Owned: 0</small></article>
+  <article class="shop-item"><div class="shop-icon">⏱️</div><b>Extra Hint Pack</b><small>Adds two extra hints to your next level.</small><strong>15 🪙</strong><button class="secondary shop-buy" data-item="time">BUY</button><small id="owned-time">Owned: 0</small></article>
+ </div></div>
+ <div class="shop-section"><h3>🎨 Customization</h3><div class="shop-grid">
+  <article class="shop-item"><div class="shop-icon">🦊</div><b>Avatar Skin</b><small>Unlock a fox player avatar.</small><strong>100 🪙</strong><button class="secondary shop-buy" data-item="avatar">UNLOCK</button><small id="owned-avatar">Not owned</small></article>
+  <article class="shop-item"><div class="shop-icon">🖼️</div><b>Profile Frame</b><small>Unlock a golden profile frame.</small><strong>75 🪙</strong><button class="secondary shop-buy" data-item="frame">UNLOCK</button><small id="owned-frame">Not owned</small></article>
+  <article class="shop-item"><div class="shop-icon">🌌</div><b>Galaxy Theme</b><small>Change the game background.</small><strong>150 🪙</strong><button class="secondary shop-buy" data-item="theme">UNLOCK</button><small id="owned-theme">Not owned</small></article>
+  <article class="shop-item"><div class="shop-icon">🎉</div><b>Celebration Effect</b><small>Unlock a special celebration style.</small><strong>100 🪙</strong><button class="secondary shop-buy" data-item="celebrate">UNLOCK</button><small id="owned-celebrate">Not owned</small></article>
+ </div></div>
+ <div class="shop-section"><h3>🏆 Collectibles & achievements</h3><div class="shop-grid">
+  <article class="shop-item"><div class="shop-icon">🎁</div><b>Treasure Chest</b><small>Guaranteed reward: 30 coins back plus a trophy token.</small><strong>50 🪙</strong><button class="secondary" id="chestBtn">OPEN CHEST</button><small id="chestStatus">One chest per day</small></article>
+  <article class="shop-item"><div class="shop-icon">💎</div><b>Diamond Badge</b><small>A shiny profile achievement.</small><strong>250 🪙</strong><button class="secondary shop-buy" data-item="diamond">UNLOCK</button><small id="owned-diamond">Not owned</small></article>
+  <article class="shop-item"><div class="shop-icon">👑</div><b>Champion Badge</b><small>Show off your puzzle progress.</small><strong>500 🪙</strong><button class="secondary shop-buy" data-item="champion">UNLOCK</button><small id="owned-champion">Not owned</small></article>
+  <article class="shop-item"><div class="shop-icon">🔥</div><b>Streak Shield</b><small>Turns one wrong answer into a free clue.</small><strong>40 🪙</strong><button class="secondary shop-buy" data-item="shield">BUY</button><small id="owned-shield">Owned: 0</small></article>
+  <article class="shop-item"><div class="shop-icon">🧩</div><b>Bonus Puzzle Pack</b><small>Unlocks a bonus puzzle challenge in Practice Zone.</small><strong>120 🪙</strong><button class="secondary shop-buy" data-item="bonus">UNLOCK</button><small id="owned-bonus">Not owned</small></article>
+  <article class="shop-item"><div class="shop-icon">👑</div><b>VIP Decoration</b><small>Displays a VIP title beside your player avatar.</small><strong>350 🪙</strong><button class="secondary shop-buy" data-item="vip">UNLOCK</button><small id="owned-vip">Not owned</small></article>
+ </div></div>
+ <div class="shop-section"><h3>🌟 Daily coin rewards</h3><p class="muted">Claim one login reward each day. Complete all ten daily puzzles for your existing bonus coins.</p><button class="primary" id="dailyRewardBtn">CLAIM DAILY LOGIN BONUS · +10 🪙</button><p id="dailyRewardStatus" class="muted"></p></div>
+ <div class="shop-section"><h3>🏅 Your collection</h3><div class="collection" id="collectionDisplay">No collectibles unlocked yet. Visit the shop to get started!</div></div>
+</section>
 <section id="settings" class="screen"><div class="sectionhead"><button class="back" data-home>←</button><h2>Settings</h2></div><div class="hero"><div class="setting">Sound effects <input type="checkbox" id="soundToggle" checked></div><div class="setting">Music <input type="checkbox" id="musicToggle"></div><div class="setting">Haptic feedback <input type="checkbox" id="hapticToggle" checked></div><div class="setting">Dark appearance <input type="checkbox" id="darkToggle"></div><p class="muted">Progress is stored on this device in your browser.</p><button class="pinkbtn" id="resetBtn">RESET ALL PROGRESS</button><p class="muted">BrainPop Math • Version 1.0</p><p class="muted">Privacy: This offline demo stores game progress locally and does not send it to a server.</p></div></section>
 <p class="note">A little thinking goes a long way ✦ Play offline on this device</p>
 </main>
@@ -135,37 +251,129 @@ const daily=[
 ];
 let state={coins:100,unlocked:1,completed:[],stars:{},dailyDone:[],sound:true,music:false,haptic:true,dark:false};
 try{const saved=JSON.parse(localStorage.getItem("brainpop-math-state")||"{}");state={...state,...saved};}catch(e){}
-let current=1,hint=0,attempts=0,won=false,dailyCurrent=1,crossIndex=0;
+state.inventory=state.inventory||{hint:0,skip:0,fifty:0,time:0,shield:0};
+state.owned=state.owned||{};
+state.trophies=state.trophies||0;
+state.bonusUnlocked=!!state.bonusUnlocked;
+if(!state.musicVersion){state.music=true;state.musicVersion=1;}
+
+let current=1,hint=0,attempts=0,won=false,dailyCurrent=1,crossIndex=0,bonusMode=false,activeLevelBoosts={extra:0,shield:false,freeClue:false};
+
+const shopItems={hint:{price:10,stack:true},skip:{price:100,stack:true},fifty:{price:20,stack:true},time:{price:15,stack:true},avatar:{price:100},frame:{price:75},theme:{price:150},celebrate:{price:100},diamond:{price:250},champion:{price:500},shield:{price:40,stack:true},bonus:{price:120},vip:{price:350}};
+function renderShop(){
+ $("shopCoins").textContent=state.coins;
+ applyOwnedRewards();
+ Object.keys(shopItems).forEach(id=>{const item=shopItems[id],owned=item.stack?(state.inventory[id]||0)>0:!!state.owned[id];const label=$("owned-"+id);if(label)label.textContent=item.stack?"Owned: "+(state.inventory[id]||0):(owned?"Unlocked ✓":"Not owned");const btn=document.querySelector('[data-item="'+id+'"]');if(btn){btn.disabled=!item.stack&&owned;btn.textContent=!item.stack&&owned?"OWNED":item.stack?"BUY":"UNLOCK"}});
+ $("collectionDisplay").textContent=Object.keys(state.owned).filter(k=>state.owned[k]).map(k=>({avatar:"🦊 Avatar",frame:"🖼️ Gold frame",theme:"🌌 Galaxy theme",celebrate:"🎉 Celebration effect",diamond:"💎 Diamond badge",champion:"🏆 Champion badge",bonus:"🧩 Bonus pack",vip:"👑 VIP decoration"}[k])).concat(state.trophies?["🏆 Treasure tokens: "+state.trophies]:[]).join(" · ")||"No collectibles unlocked yet. Visit the shop to get started!";
+ const today=dayKey();$("dailyRewardBtn").disabled=state.loginRewardDate===today;$("dailyRewardStatus").textContent=state.loginRewardDate===today?"Today's login reward has already been claimed.":"Come back tomorrow for another 10 coins.";
+ $("chestStatus").textContent=state.chestDate===today?"Today's chest has been opened.":"One guaranteed chest per day.";
+ $("chestBtn").disabled=state.chestDate===today;
+}
+function applyOwnedRewards(){
+ const avatar=state.owned.avatar?"🦊":"🧠";
+ $("playerAvatar").textContent=avatar;
+ $("playerAvatar").style.borderColor=state.owned.frame?"#ffd05a":"transparent";
+ $("playerAvatar").style.boxShadow=state.owned.frame?"0 0 0 4px #ffd05a88,0 0 18px #ffd05a99":"0 2px 5px #09052d55";
+ $("playerAvatar").style.background=state.owned.avatar?"linear-gradient(145deg,#ffdf9b,#e58b37)":"linear-gradient(145deg,#d8d0ff,#7664ce)";
+ $("playerTitle").textContent=state.owned.vip?"👑 VIP Brain Master":"Brain Explorer";
+ const badges=[];if(state.owned.diamond)badges.push("💎 DIAMOND");if(state.owned.champion)badges.push("🏆 CHAMPION");if(state.trophies)badges.push("🎖️ ×"+state.trophies);
+ $("playerBadges").textContent=badges.join("  ·  ");
+ document.body.classList.toggle("galaxy-theme",!!state.owned.theme);
+ document.body.classList.toggle("celebration-unlocked",!!state.owned.celebrate);
+ document.body.classList.toggle("vip-unlocked",!!state.owned.vip);
+}
+function buyShopItem(id){
+ const item=shopItems[id];if(!item)return;
+ if(!item.stack&&state.owned[id])return;
+ if(state.coins<item.price){alert("You need "+item.price+" coins for this reward.");return}
+ state.coins-=item.price;
+ if(item.stack)state.inventory[id]=(state.inventory[id]||0)+1;else state.owned[id]=true;
+ if(id==="bonus")state.bonusUnlocked=true;
+ save();renderShop();
+ const messages={hint:"Hint Booster added! Your next hint is free. 💡",skip:"Skip Ticket added. Use it on an open level. ⏭️",fifty:"Clue Power added! It will reveal a free clue on your next level. ✨",time:"Extra Hint Pack added! Your next level gets two extra hints. ⏱️",avatar:"Fox avatar equipped! Look beside the game title. 🦊",frame:"Golden profile frame equipped! 🖼️",theme:"Galaxy theme applied across the game! 🌌",celebrate:"Special celebration effect equipped! 🎉",diamond:"Diamond badge added beside your player profile. 💎",champion:"Champion badge added beside your player profile. 🏆",shield:"Streak Shield added. It will protect you once in your next level. 🔥",bonus:"Bonus Puzzle Pack unlocked! Find it in Practice Zone. 🧩",vip:"VIP title equipped beside your player avatar. 👑"};
+ if(id==="theme")document.body.classList.add("galaxy-theme");
+ if(id==="celebrate")document.body.classList.add("celebration-unlocked");
+ alert(messages[id]||"Reward added to your game!");
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-item]");if(b)buyShopItem(b.dataset.item)});
+function openCoinShop(){renderShop();show("shop")}
+$("shopBtn").onclick=openCoinShop;
+$("coinShopShortcut").onclick=openCoinShop;
+$("dailyRewardBtn").onclick=()=>{if(state.loginRewardDate===dayKey())return;state.loginRewardDate=dayKey();state.coins+=10;save();renderShop()};
+$("chestBtn").onclick=()=>{if(state.chestDate===dayKey())return;if(state.coins<50){alert("You need 50 coins to open this chest.");return}state.coins-=50;state.coins+=30;state.trophies=(state.trophies||0)+1;state.chestDate=dayKey();save();renderShop();refreshHeader();alert("🎉 TREASURE FOUND! You received 30 coins back and 1 trophy token. Your trophy is now displayed beside your player profile! 🏆")};
+/* Audio starts after player interaction to respect browser autoplay rules. */
+let audioCtx=null,musicTimer=null,musicStep=0;
+function getAudio(){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return null;
+  if(!audioCtx)audioCtx=new AC();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  return audioCtx;
+}
+function tone(freq,duration,type="sine",volume=.07,delay=0){
+  const ctx=getAudio();if(!ctx)return;
+  const start=ctx.currentTime+delay,osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(freq,start);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(volume,start+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(start);osc.stop(start+duration+.03);
+}
+function playCorrect(){if(!state.sound)return;tone(523.25,.16,"sine",.09);tone(659.25,.16,"sine",.09,.12);tone(783.99,.25,"sine",.10,.24)}
+function playIncorrect(){if(!state.sound)return;tone(220,.22,"triangle",.075);tone(174.61,.28,"triangle",.065,.16)}
+// Bright, layered arcade-style background loop: melody, warm chords and bass.
+const melody=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
+const chordSets=[[261.63,329.63,392],[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66]];
+function musicTick(){
+ if(!state.music)return;
+ const step=musicStep%16,bar=Math.floor(musicStep/16)%4,n=melody[step];musicStep++;
+ tone(n,.29,"triangle",.082);tone(n*2,.17,"sine",.028,.015);
+ if(step%4===0){const chord=chordSets[bar];chord.forEach((f,i)=>tone(f,.62,"sine",.052,i*.012));tone(chord[0]/2,.62,"triangle",.072,.02);tone(chord[1]/2,.42,"sine",.035,.04)}
+ if(step%2===0){tone(110,.09,"sine",.032,.025);tone(164.81,.07,"triangle",.018,.04)}
+}
+function startMusic(){if(!state.music||musicTimer!==null)return;const ctx=getAudio();if(ctx&&ctx.state==="suspended")ctx.resume();musicStep=0;musicTick();musicTimer=setInterval(musicTick,285)}
+function stopMusic(){if(musicTimer!==null){clearInterval(musicTimer);musicTimer=null}}
+
 const crossPuzzles=[["6 × 4 = ?",24],["30 − ? = 6",24],["42 ÷ 7 = ?",6],["9 × ? = 81",9],["? + 17 = 40",23]];
 function save(){localStorage.setItem("brainpop-math-state",JSON.stringify(state));refreshHeader()}
-function refreshHeader(){ $("coins").textContent=state.coins;$("doneCount").textContent=state.completed.length;$("homeProgress").style.width=(state.completed.length/50*100)+"%";$("continueBtn").textContent="▶ PLAY LEVEL "+state.unlocked}
+function refreshHeader(){ $("coins").textContent=state.coins;applyOwnedRewards();$("doneCount").textContent=state.completed.length;$("homeProgress").style.width=(state.completed.length/50*100)+"%";$("continueBtn").textContent="▶ PLAY LEVEL "+state.unlocked}
 function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo(0,0)}
 function openMap(){renderMap();show("map")}
 function renderMap(){let html="";for(let i=1;i<=50;i++){if(i%10===1&&i>1)html+=`<div class="milestone">✧ ${i-1} LEVEL MILESTONE ✧</div>`;let done=state.completed.includes(i),open=i<=state.unlocked;html+=`<button class="node ${done?"done":open?"open":""} ${i===state.unlocked?"current":""}" ${open?`onclick="startLevel(${i})"`:"disabled"}>${done?"✓":open?"✦":"🔒"}<small>${i===state.unlocked?"PLAY":done?"DONE":"LEVEL"}</small>${i}</button>`} $("mapGrid").innerHTML=html}
-function startLevel(id){current=id;hint=0;attempts=0;won=false;$("answer").value="";$("feedback").textContent="";$("hintArea").innerHTML="";$("completeBox").hidden=true;const p=levels[id-1];$("levelTitle").textContent="LEVEL "+id;$("levelProgress").style.width=(id/50*100)+"%";$("puzzleType").textContent=p[0];$("puzzleName").textContent=p[1];$("question").textContent=p[2];buildKeys();show("puzzle")}
+function startLevel(id){bonusMode=false;current=id;hint=0;attempts=0;won=false;activeLevelBoosts={extra:state.inventory.time>0?2:0,shield:state.inventory.shield>0,freeClue:state.inventory.fifty>0};if(activeLevelBoosts.extra)state.inventory.time--;if(activeLevelBoosts.shield)state.inventory.shield--;if(activeLevelBoosts.freeClue)state.inventory.fifty--;if(activeLevelBoosts.extra||activeLevelBoosts.shield||activeLevelBoosts.freeClue)save();$("answer").value="";$("feedback").textContent="";$("hintArea").innerHTML="";$("completeBox").hidden=true;const p=levels[id-1];$("levelTitle").textContent="LEVEL "+id;$("levelProgress").style.width=(id/50*100)+"%";$("puzzleType").textContent=p[0];$("puzzleName").textContent=p[1];$("question").textContent=p[2];buildKeys();show("puzzle");if(activeLevelBoosts.freeClue){hint=1;$("hintArea").innerHTML=`<div class="hintbox"><b>FREE CLUE POWER</b><br>${p[4]}</div>`;activeLevelBoosts.freeClue=false;say("Your Clue Power revealed a free hint!")}}
 function buildKeys(){const keys=["1","2","3","4","5","6","7","8","9","⌫","0","✓"];$("keypad").innerHTML=keys.map(k=>`<button class="key ${k==="✓"?"submit":k==="⌫"?"action":""}" data-key="${k}">${k}</button>`).join("");$("keypad").querySelectorAll("button").forEach(b=>b.onclick=()=>{let k=b.dataset.key;if(k==="✓")submit();else if(k==="⌫")$("answer").value=$("answer").value.slice(0,-1);else $("answer").value+=$("answer").value.length<7?k:""})}
-function submit(){if(won)return;const p=levels[current-1],v=Number($("answer").value);attempts++;if($("answer").value.trim()===""||!Number.isFinite(v)){say("Enter an answer first.");return}if(v===p[3]){won=true;$("feedback").textContent="Brilliant! That's correct."; $("feedback").className="feedback good";let earned=hint===0&&attempts===1?3:hint<=1?2:1;$("earnedStars").textContent="★".repeat(earned)+"☆".repeat(3-earned);$("explanation").textContent=p[7];$("completeBox").hidden=false;if(!state.completed.includes(current)){state.completed.push(current);state.stars[current]=earned;state.coins+=20;if(current===state.unlocked&&state.unlocked<50)state.unlocked++;save()}$("nextBtn").textContent=current<50?"NEXT LEVEL →":"FINISH";}else{say("Not quite. Look at the rule and try again.");$("answer").classList.remove("shake");void $("answer").offsetWidth;$("answer").classList.add("shake")}}
+function submit(){if(won)return;const p=bonusMode?bonusPuzzle:levels[current-1],v=Number($("answer").value);attempts++;if($("answer").value.trim()===""||!Number.isFinite(v)){say("Enter an answer first.");return}if(v===p[3]){playCorrect();won=true;$("feedback").textContent="Brilliant! That's correct."; $("feedback").className="feedback good";let earned=hint===0&&attempts===1?3:hint<=1?2:1;$("earnedStars").textContent="★".repeat(earned)+"☆".repeat(3-earned);$("explanation").textContent=p[7];$("completeBox").hidden=false;celebrate();if(bonusMode){if(!state.bonusClaimed){state.coins+=15;state.bonusClaimed=true;$("coinRewardText").textContent="🪙 +15 bonus coins"}else{$("coinRewardText").textContent="Bonus already claimed · replay anytime"}$("nextBtn").textContent="BACK TO PRACTICE";save()}else{ $("coinRewardText").textContent="🪙 +20 coins";if(!state.completed.includes(current)){state.completed.push(current);state.stars[current]=earned;state.coins+=20;if(current===state.unlocked&&state.unlocked<50)state.unlocked++;save()}$("nextBtn").textContent=current<50?"NEXT LEVEL →":"FINISH";}}else{if(activeLevelBoosts.shield){activeLevelBoosts.shield=false;hint=Math.min(hint+1,3);$("hintArea").innerHTML=`<div class="hintbox"><b>🛡️ STREAK SHIELD ACTIVATED</b><br>${p[3+hint]}</div>`;say("Your Streak Shield protected you and revealed a clue!");save();return}playIncorrect();say("Not quite. Look at the rule and try again.");$("answer").classList.remove("shake");void $("answer").offsetWidth;$("answer").classList.add("shake")}}
+function celebrate(){const rain=$("celebrationRain");rain.innerHTML="";const count=24;for(let i=0;i<count;i++){const item=document.createElement("span");item.textContent=state.owned.celebrate?["🎉","⭐","✨","💎"][i%4]:"🎉";item.style.left=(Math.random()*96)+"%";item.style.setProperty("--fall-delay",(Math.random()*1.1)+"s");item.style.setProperty("--fall-time",(2.1+Math.random()*1.3)+"s");item.style.setProperty("--drift",((Math.random()-.5)*110)+"px");rain.appendChild(item)}}
 function say(t){$("feedback").textContent=t;$("feedback").className="feedback"}
-$("hintBtn").onclick=()=>{if(hint>=3){say("You've used all three hints.");return}let cost=hint===0?5:10;if(state.coins<cost){say("Not enough coins for a hint.");return}state.coins-=cost;hint++;save();let p=levels[current-1];$("hintArea").innerHTML=`<div class="hintbox"><b>HINT ${hint}</b><br>${p[3+hint]}</div>`;say("A little clue to help you.");};
+$("hintBtn").onclick=()=>{if(hint>=3+(activeLevelBoosts.extra||0)){say("You've used all available hints for this level.");return}let free=(state.inventory.hint||0)>0;let cost=hint===0?5:10;if(!free&&state.coins<cost){say("Not enough coins for a hint.");return}if(free)state.inventory.hint--;else state.coins-=cost;hint++;save();let p=bonusMode?bonusPuzzle:levels[current-1];const clueIndex=Math.min(3+hint,6);$("hintArea").innerHTML=`<div class="hintbox"><b>HINT ${hint}</b><br>${p[clueIndex]}</div>`;say("A little clue to help you.");};
 $("answer").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});
-$("nextBtn").onclick=()=>current<50?startLevel(current+1):openMap();$("backMapBtn").onclick=openMap;
+$("nextBtn").onclick=()=>{if(bonusMode){bonusMode=false;$("coinRewardText").textContent="🪙 +20 coins";renderPractice();show("practice")}else if(current<50)startLevel(current+1);else openMap()};$("backMapBtn").onclick=openMap;
+function useSkipTicket(){if(!current||!$("puzzle").classList.contains("active")){alert("Open a level first to use a Skip Ticket.");return}if((state.inventory.skip||0)<1){alert("You do not have a Skip Ticket.");return}state.inventory.skip--;if(!state.completed.includes(current)){state.completed.push(current);state.stars[current]=0;if(current===state.unlocked&&state.unlocked<50)state.unlocked++;}save();renderShop();if(current<50)startLevel(current+1);else openMap()}
+$("useSkipBtn").onclick=useSkipTicket;
+
 $("continueBtn").onclick=()=>startLevel(state.unlocked);$("mapBtn").onclick=openMap;
 document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>show("home"));document.querySelectorAll("[data-map]").forEach(b=>b.onclick=openMap);
 document.querySelectorAll("[data-daily]").forEach(b=>b.onclick=()=>show("daily"));
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{let s=b.dataset.go;if(s==="daily")renderDaily();if(s==="practice")renderPractice();if(s==="cross")renderCross();if(s==="settings")loadSettings();show(s)});
-function renderPractice(){$("practiceList").innerHTML=levels.map((p,i)=>`<button onclick="startLevel(${i+1})"><b>${i+1}.</b><span>${p[1]}<small>${p[0]} • ${i<10?"Easy":i<20?"Easy+":i<30?"Medium":i<40?"Hard":"Expert"}</small></span><span>REPLAY →</span></button>`).join("")}
+function renderPractice(){$("practiceList").innerHTML=(state.bonusUnlocked?`<button onclick="startBonusPuzzle()"><b>🧩</b><span>Bonus Puzzle Pack<small>Exclusive bonus brain teaser</small></span><span>PLAY →</span></button>`:"")+levels.map((p,i)=>`<button onclick="startLevel(${i+1})"><b>${i+1}.</b><span>${p[1]}<small>${p[0]} • ${i<10?"Easy":i<20?"Easy+":i<30?"Medium":i<40?"Hard":"Expert"}</small></span><span>REPLAY →</span></button>`).join("")}
+const bonusPuzzle=["BONUS","Double it again","9, 18, 36, 72, ?",144,"Each number is twice the previous number.","72 × 2 gives the next term.","72 doubled is 144.","The next number is 144. Great job on the bonus challenge!"];
+function startBonusPuzzle(){bonusMode=true;hint=0;attempts=0;won=false;activeLevelBoosts={extra:0,shield:false,freeClue:false};$("answer").value="";$("feedback").textContent="";$("hintArea").innerHTML="";$("completeBox").hidden=true;$("levelTitle").textContent="BONUS CHALLENGE";$("levelProgress").style.width="100%";$("puzzleType").textContent=bonusPuzzle[0];$("puzzleName").textContent=bonusPuzzle[1];$("question").textContent=bonusPuzzle[2];buildKeys();show("puzzle")}
 function dayKey(){let d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function getDailyDone(){let key=dayKey();if(state.dailyDate!==key){state.dailyDate=key;state.dailyDone=[];save()}return state.dailyDone}
 function renderDaily(){let done=getDailyDone();$("dailyCount").textContent=done.length+" / 10 completed";$("dailyProgress").style.width=done.length*10+"%";$("dailyList").innerHTML=daily.map((p,i)=>`<button onclick="startDaily(${i+1})"><b>${done.includes(i+1)?"✓":"✦"}</b><span>DAILY PUZZLE ${i+1}<small>${done.includes(i+1)?"Completed":"Tap to play"}</small></span><span>${done.includes(i+1)?"DONE":"PLAY →"}</span></button>`).join("")}
 function startDaily(id){dailyCurrent=id;$("dailyTitle").textContent="Daily Puzzle "+id;$("dailyPromptTitle").textContent="Brain teaser";$("dailyQuestion").textContent=daily[id-1][0];$("dailyAnswer").value="";$("dailyFeedback").textContent="";$("dailyHint").hidden=true;show("dailyplay")}
-$("dailyCheck").onclick=()=>{let p=daily[dailyCurrent-1];if(Number($("dailyAnswer").value)===p[1]){let done=getDailyDone();if(!done.includes(dailyCurrent)){state.dailyDone.push(dailyCurrent);state.coins+=5;if(state.dailyDone.length===10)state.coins+=25;save()}$("dailyFeedback").textContent="Correct! +5 coins";$("dailyFeedback").className="feedback good";$("dailyHint").hidden=false;$("dailyHint").textContent=p[4]}else{$("dailyFeedback").textContent="Try again. "+p[2];$("dailyFeedback").className="feedback"}};
+$("dailyCheck").onclick=()=>{let p=daily[dailyCurrent-1];if(Number($("dailyAnswer").value)===p[1]){playCorrect();let done=getDailyDone();if(!done.includes(dailyCurrent)){state.dailyDone.push(dailyCurrent);state.coins+=5;if(state.dailyDone.length===10)state.coins+=25;save()}$("dailyFeedback").textContent="Correct! +5 coins";$("dailyFeedback").className="feedback good";$("dailyHint").hidden=false;$("dailyHint").textContent=p[4]}else{playIncorrect();$("dailyFeedback").textContent="Try again. "+p[2];$("dailyFeedback").className="feedback"}};
 $("dailyBack").onclick=()=>{renderDaily();show("daily")};
 function renderCross(){crossIndex=0;setCross()}
 function setCross(){$("crossRound").textContent="ROUND "+(crossIndex+1)+" OF "+crossPuzzles.length+"\n"+crossPuzzles[crossIndex][0];$("crossAnswer").value="";$("crossFeedback").textContent=""}
-$("crossCheck").onclick=()=>{if(Number($("crossAnswer").value)===crossPuzzles[crossIndex][1]){crossIndex++;if(crossIndex>=crossPuzzles.length){$("crossRound").textContent="🏆 Math Cross complete!\nYou solved all five clues."; $("crossFeedback").textContent="Great work!";$("crossFeedback").className="feedback good";$("crossCheck").textContent="PLAY AGAIN";crossIndex=0;$("crossCheck").onclick=()=>{ $("crossCheck").textContent="CHECK";setCross();$("crossCheck").onclick=checkCross};}else{ $("crossFeedback").textContent="Correct! Next clue."; $("crossFeedback").className="feedback good";setTimeout(setCross,500)}}else{$("crossFeedback").textContent="Not quite. Try again."}};
-function checkCross(){if(Number($("crossAnswer").value)===crossPuzzles[crossIndex][1]){crossIndex++;if(crossIndex>=crossPuzzles.length){$("crossRound").textContent="🏆 Math Cross complete!\nYou solved all five clues.";$("crossFeedback").textContent="Great work!";$("crossFeedback").className="feedback good";$("crossCheck").textContent="PLAY AGAIN";crossIndex=-1}else{setCross()}}else $("crossFeedback").textContent="Not quite. Try again."}
+$("crossCheck").onclick=()=>{if(Number($("crossAnswer").value)===crossPuzzles[crossIndex][1]){playCorrect();crossIndex++;if(crossIndex>=crossPuzzles.length){$("crossRound").textContent="🏆 Math Cross complete!\nYou solved all five clues."; $("crossFeedback").textContent="Great work!";$("crossFeedback").className="feedback good";$("crossCheck").textContent="PLAY AGAIN";crossIndex=0;$("crossCheck").onclick=()=>{ $("crossCheck").textContent="CHECK";setCross();$("crossCheck").onclick=checkCross};}else{ $("crossFeedback").textContent="Correct! Next clue."; $("crossFeedback").className="feedback good";setTimeout(setCross,500)}}else{playIncorrect();$("crossFeedback").textContent="Not quite. Try again."}};
+function checkCross(){if(Number($("crossAnswer").value)===crossPuzzles[crossIndex][1]){playCorrect();crossIndex++;if(crossIndex>=crossPuzzles.length){$("crossRound").textContent="🏆 Math Cross complete!\nYou solved all five clues.";$("crossFeedback").textContent="Great work!";$("crossFeedback").className="feedback good";$("crossCheck").textContent="PLAY AGAIN";crossIndex=-1}else{setCross()}}else{playIncorrect();$("crossFeedback").textContent="Not quite. Try again."}}
 function loadSettings(){$("soundToggle").checked=state.sound;$("musicToggle").checked=state.music;$("hapticToggle").checked=state.haptic;$("darkToggle").checked=state.dark}
-["sound","music","haptic","dark"].forEach(k=>$(k+"Toggle").onchange=e=>{state[k]=e.target.checked;save();document.body.style.filter=state.dark?"brightness(.78)":"none"});
-$("resetBtn").onclick=()=>{if(confirm("Reset all BrainPop Math progress on this device?")){state={coins:100,unlocked:1,completed:[],stars:{},dailyDone:[],sound:true,music:false,haptic:true,dark:false};save();refreshHeader();openMap();}};
-refreshHeader();loadSettings();document.body.style.filter=state.dark?"brightness(.78)":"none";
+["sound","music","haptic","dark"].forEach(k=>$(k+"Toggle").onchange=e=>{state[k]=e.target.checked;save();document.body.style.filter=state.dark?"brightness(.78)":"none";if(k==="music"){if(state.music)startMusic();else stopMusic()}});
+$("resetBtn").onclick=()=>{if(confirm("Reset all BrainPop Math progress on this device?")){state={coins:100,unlocked:1,completed:[],stars:{},dailyDone:[],sound:true,music:true,musicVersion:1,haptic:true,dark:false};save();refreshHeader();loadSettings();if(state.music)startMusic();openMap();}};
+refreshHeader();loadSettings();document.body.style.filter=state.dark?"brightness(.78)":"none";applyOwnedRewards();
+["pointerdown","keydown","touchstart"].forEach(eventName=>{
+ document.addEventListener(eventName,()=>{if(state.music)startMusic()},{once:true,passive:true});
+});
 </script></body></html>
